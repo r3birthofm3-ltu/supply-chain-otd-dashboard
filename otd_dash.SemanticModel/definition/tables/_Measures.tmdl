@@ -71,6 +71,16 @@ table _Measures
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	measure 'Late Order %' = DIVIDE([Late Orders],[Delivered Orders])
+		lineageTag: 40dfac08-a1d1-474d-9114-446b6adab496
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue at Risk %' = DIVIDE([Revenue at Risk], CALCULATE(SUM(Fact_Orders[Sales]),Fact_Orders[Is Canceled]=FALSE()))
+		lineageTag: 45deaa8b-7bb8-450f-b697-90139189e922
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column Column1
 		dataType: string
 		isHidden
