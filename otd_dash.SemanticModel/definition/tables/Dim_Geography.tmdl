@@ -1,26 +1,6 @@
 table Dim_Geography
 	lineageTag: 6c1f063c-48bc-496e-bb47-4768159aba8e
 
-	column Latitude
-		dataType: double
-		lineageTag: 64197144-dfca-4c99-9b2f-ec03a7327718
-		summarizeBy: sum
-		sourceColumn: Latitude
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Longitude
-		dataType: double
-		lineageTag: 84efbd86-bd3e-48e5-b876-3920ba9ac185
-		summarizeBy: sum
-		sourceColumn: Longitude
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	column 'Order City'
 		dataType: string
 		lineageTag: 6432c70a-17b2-421e-b50e-8c5472bbc2d4
@@ -53,12 +33,19 @@ table Dim_Geography
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Order Zipcode'
-		dataType: int64
-		formatString: 0
-		lineageTag: c44dde41-2bef-41be-be56-55b058e8e7d4
-		summarizeBy: sum
-		sourceColumn: Order Zipcode
+	column Market
+		dataType: string
+		lineageTag: 46083056-aef3-445b-9d45-260493dcd70c
+		summarizeBy: none
+		sourceColumn: Market
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Geo Key'
+		dataType: string
+		lineageTag: 932c941b-9f5a-4437-959f-989c230390bf
+		summarizeBy: none
+		sourceColumn: Geo Key
 
 		annotation SummarizationSetBy = Automatic
 
@@ -67,10 +54,11 @@ table Dim_Geography
 		source =
 				let
 				  Source = Fact_Orders,
-				  #"Choose columns" = Table.SelectColumns(Source, {"Latitude", "Longitude", "Order City", "Order Country", "Order Region", "Order State", "Order Zipcode"}),
-				  #"Changed column type" = Table.TransformColumnTypes(#"Choose columns", {{"Latitude", type number}, {"Longitude", type number}, {"Order City", type text}, {"Order Country", type text}, {"Order Region", type text}, {"Order State", type text}, {"Order Zipcode", Int64.Type}}, "en-US")
+				  #"Choose columns" = Table.SelectColumns(Source, {"Latitude", "Longitude", "Market", "Order City", "Order Country", "Order Region", "Order State", "Order Zipcode", "Geo Key"}),
+				  #"Removed columns" = Table.RemoveColumns(#"Choose columns", {"Latitude", "Longitude", "Order Zipcode"}),
+				  #"Removed duplicates" = Table.Distinct(#"Removed columns", {"Geo Key"})
 				in
-				  #"Changed column type"
+				  #"Removed duplicates"
 
 	annotation PBI_ResultType = Table
 

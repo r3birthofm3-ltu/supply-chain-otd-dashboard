@@ -1,38 +1,40 @@
 table _Measures
-	lineageTag: 4481a6ec-c1c7-455c-9d03-33b86388f253
+	lineageTag: bc08a5af-9274-4eb3-8bee-093a6b0119b0
 
 	measure Orders = DISTINCTCOUNT ( Fact_Orders[Order Id] )
 		formatString: 0
-		lineageTag: 14ec0d60-5fee-4523-9f11-86af4c5bc315
+		lineageTag: 2a56b681-2e26-43a1-80f0-5b2f68899047
 
 	measure 'Delivered Orders' =
 			
 			CALCULATE ( [Orders], Fact_Orders[Is Canceled] = FALSE () )
 		formatString: 0
-		lineageTag: c3c81849-e162-43b8-bb17-42645e8851fc
+		lineageTag: 77649764-3415-4064-bb33-9f1eec8ac752
 
 	measure 'On-Time Orders' =
 			
 			CALCULATE ( [Orders], Fact_Orders[Is Canceled] = FALSE (), Fact_Orders[OTD Flag] = 1 )
 		formatString: 0
-		lineageTag: 0392422d-bfd5-4de1-93be-65bb8afb1da6
+		lineageTag: 019333c4-e8c2-453e-ab04-beb63b071c5b
 
 	measure 'Late Orders' = [Delivered Orders] - [On-Time Orders]
 		formatString: 0
-		lineageTag: 5d83d81e-38d4-444f-ba3d-1297493818c6
+		lineageTag: 77a47b7f-dad1-4442-87dc-27eb62500e16
 
-	measure 'OTD Target' = 0.95
-		lineageTag: fd06142d-8897-4258-b6d4-b9cd81a33c40
+	measure 'OTD %' = DIVIDE ( [On-Time Orders], [Delivered Orders] )
+		lineageTag: 4b2fad09-1357-41a4-a817-749b596c855d
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'OTD %' = DIVIDE ( [On-Time Orders], [Delivered Orders] )
-		lineageTag: af0a8be3-55b2-4cc4-b452-14612f551949
+	measure 'OTD Target' = ```
+			0.85 
+			```
+		lineageTag: 5ee28f3b-986d-481f-984f-f8df2a4112a0
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'OTD vs Target (pp)' = ( [OTD %] - [OTD Target] ) * 100
-		lineageTag: 6e2f1d4b-d76e-4f51-8030-826f1857ef4a
+		lineageTag: a0ae1da4-375d-4b42-b8c7-014ef0a6bf15
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
@@ -43,50 +45,56 @@ table _Measures
 			    Fact_Orders[OTD Flag] = 0,
 			    Fact_Orders[Is Canceled] = FALSE ()
 			)
-		lineageTag: 2a3abb6c-6172-4124-80e6-63bc8b3d03a2
+		lineageTag: a072528d-5c47-428e-a2c5-cb5119c35d9e
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'OTD % PY' = CALCULATE ( [OTD %], SAMEPERIODLASTYEAR ( Dim_Date[Date] ) )
-		lineageTag: 6ee9df8e-2dc7-43ee-987f-8bb603a8c19b
+		lineageTag: 066d5a85-e603-481c-b471-f70dd04407df
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'OTD YoY (pp)' = ( [OTD %] - [OTD % PY] ) * 100
-		lineageTag: 9bb8c1d9-477c-4667-9a3e-6daf666d3175
+		lineageTag: 6cfc8802-f9c9-4c72-acfe-717f1a734500
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'OTD % Rolling 3M' =
 			
 			CALCULATE ( [OTD %], DATESINPERIOD ( Dim_Date[Date], MAX ( Dim_Date[Date] ), -3, MONTH ) )
-		lineageTag: a4877c2c-9e37-4dad-ad8f-35b64a1a4e77
+		lineageTag: 08ccbc46-2e2b-404d-8ada-9de2177b7d08
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Revenue at Risk' =
 			
 			CALCULATE ( SUM ( Fact_Orders[Sales] ), Fact_Orders[OTD Flag] = 0, Fact_Orders[Is Canceled] = FALSE () )
-		lineageTag: e94a720a-96ed-4fbc-92ef-8213f1435e4d
+		lineageTag: e3a0bcba-fa6e-4b2c-b507-1b3a1073629a
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Late Order %' = DIVIDE([Late Orders],[Delivered Orders])
-		lineageTag: 40dfac08-a1d1-474d-9114-446b6adab496
+	measure 'Late Order %' = DIVIDE ( [Late Orders], [Delivered Orders] )
+		lineageTag: f4218caa-3393-4f72-89c0-bb0feafa0a43
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Revenue at Risk %' = DIVIDE([Revenue at Risk], CALCULATE(SUM(Fact_Orders[Sales]),Fact_Orders[Is Canceled]=FALSE()))
-		lineageTag: 45deaa8b-7bb8-450f-b697-90139189e922
+	measure 'Revenue at Risk %' =
+			
+			DIVIDE (
+			    [Revenue at Risk],
+			    CALCULATE ( SUM ( Fact_Orders[Sales] ), Fact_Orders[Is Canceled] = FALSE () )
+			)
+		lineageTag: 7fa45265-4194-4d33-989c-604184f7b345
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column Column1
-		dataType: string
+	column Dummy
+		dataType: int64
 		isHidden
-		lineageTag: 6642695f-05c0-4529-b8b6-149bcd4ffc78
-		summarizeBy: none
-		sourceColumn: Column1
+		formatString: 0
+		lineageTag: 4882fdec-9549-4fec-98a1-b51e50d7a770
+		summarizeBy: sum
+		sourceColumn: Dummy
 
 		changedProperty = IsHidden
 
@@ -96,9 +104,10 @@ table _Measures
 		mode: import
 		source =
 				let
-				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t])
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlSKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Dummy = _t]),
+				  #"Changed column type" = Table.TransformColumnTypes(Source, {{"Dummy", Int64.Type}}, "en-US")
 				in
-				  Source
+				  #"Changed column type"
 
 	annotation PBI_ResultType = Table
 

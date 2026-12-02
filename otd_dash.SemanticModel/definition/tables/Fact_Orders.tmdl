@@ -7,6 +7,8 @@ table Fact_Orders
 		summarizeBy: none
 		sourceColumn: Type
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Days for shipping (real)'
@@ -15,6 +17,8 @@ table Fact_Orders
 		lineageTag: b95f96a8-75f4-4526-8b17-859e7cc255f4
 		summarizeBy: sum
 		sourceColumn: Days for shipping (real)
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -25,29 +29,41 @@ table Fact_Orders
 		summarizeBy: sum
 		sourceColumn: Days for shipment (scheduled)
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Benefit per order'
-		dataType: string
+		dataType: double
 		lineageTag: 263adbae-f8bf-443d-91ad-81c0c6792fef
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: Benefit per order
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column 'Sales per customer'
-		dataType: string
+		dataType: double
 		lineageTag: 94e2fdd4-169a-4bc6-adb0-515090f862a0
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: Sales per customer
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column 'Delivery Status'
 		dataType: string
 		lineageTag: f5a4b740-009d-4d35-b984-082e8230bde7
 		summarizeBy: none
 		sourceColumn: Delivery Status
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -58,13 +74,18 @@ table Fact_Orders
 		summarizeBy: sum
 		sourceColumn: Late_delivery_risk
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Category Id'
-		dataType: string
+		dataType: int64
+		formatString: 0
 		lineageTag: 7a3d7f6c-a5ab-4ee1-b321-05726a248beb
-		summarizeBy: none
+		summarizeBy: count
 		sourceColumn: Category Id
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -74,6 +95,8 @@ table Fact_Orders
 		summarizeBy: none
 		sourceColumn: Category Name
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Customer City'
@@ -81,6 +104,8 @@ table Fact_Orders
 		lineageTag: aa02be23-410e-408d-93ce-be6ede84e178
 		summarizeBy: none
 		sourceColumn: Customer City
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -90,6 +115,8 @@ table Fact_Orders
 		summarizeBy: none
 		sourceColumn: Customer Country
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Customer Fname'
@@ -98,13 +125,18 @@ table Fact_Orders
 		summarizeBy: none
 		sourceColumn: Customer Fname
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Customer Id'
-		dataType: string
+		dataType: int64
+		formatString: 0
 		lineageTag: d69c40f5-11e8-4006-bfde-70392c7a311d
-		summarizeBy: none
+		summarizeBy: count
 		sourceColumn: Customer Id
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -114,6 +146,8 @@ table Fact_Orders
 		summarizeBy: none
 		sourceColumn: Customer Lname
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Customer Segment'
@@ -121,6 +155,8 @@ table Fact_Orders
 		lineageTag: 15da54d7-cf25-41ed-8af8-88271a02766a
 		summarizeBy: none
 		sourceColumn: Customer Segment
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -130,21 +166,29 @@ table Fact_Orders
 		summarizeBy: none
 		sourceColumn: Customer State
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Customer Zipcode'
-		dataType: string
+		dataType: int64
+		formatString: 0
 		lineageTag: e4f7b8cb-dad7-4164-99d2-2e21f29bbebb
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: Customer Zipcode
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column 'Department Id'
-		dataType: string
+		dataType: int64
+		formatString: 0
 		lineageTag: 4b9775e2-cfc7-4032-8563-c515c5490561
-		summarizeBy: none
+		summarizeBy: count
 		sourceColumn: Department Id
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -154,29 +198,41 @@ table Fact_Orders
 		summarizeBy: none
 		sourceColumn: Department Name
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column Latitude
-		dataType: string
+		dataType: double
 		lineageTag: 3ba16023-214b-4832-a987-115b396c9f09
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: Latitude
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column Longitude
-		dataType: string
+		dataType: double
 		lineageTag: 9b2b322b-a5a6-4bec-a3e0-641ff0a55449
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: Longitude
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column Market
 		dataType: string
 		lineageTag: 720c3eb7-92b2-497f-ac2e-c86401eada20
 		summarizeBy: none
 		sourceColumn: Market
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -186,6 +242,8 @@ table Fact_Orders
 		summarizeBy: none
 		sourceColumn: Order City
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Order Country'
@@ -194,13 +252,18 @@ table Fact_Orders
 		summarizeBy: none
 		sourceColumn: Order Country
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Order Customer Id'
-		dataType: string
+		dataType: int64
+		formatString: 0
 		lineageTag: ed398e05-6c70-4807-b0a4-a1bce675e876
-		summarizeBy: none
+		summarizeBy: count
 		sourceColumn: Order Customer Id
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -211,74 +274,99 @@ table Fact_Orders
 		summarizeBy: none
 		sourceColumn: order date (DateOrders)
 
-		variation Variation
-			isDefault
-			relationship: 2926a0b5-a1de-4afc-a5bb-909fe6aec53b
-			defaultHierarchy: LocalDateTable_fbde0d2e-b6a0-4caf-a871-fe0189c4a681.'Date Hierarchy'
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column 'Order Id'
-		dataType: string
+		dataType: int64
+		formatString: 0
 		lineageTag: 030fb9f4-4c7e-4e14-ac74-19706afd0a74
-		summarizeBy: none
+		summarizeBy: count
 		sourceColumn: Order Id
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column 'Order Item Cardprod Id'
-		dataType: string
+		dataType: int64
+		formatString: 0
 		lineageTag: 2aed9a57-50c8-4ec9-b029-3dcfa8d79987
-		summarizeBy: none
+		summarizeBy: count
 		sourceColumn: Order Item Cardprod Id
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column 'Order Item Discount'
-		dataType: string
+		dataType: double
 		lineageTag: c2a4f8bf-1241-4859-8957-cfcf2f0cc4af
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: Order Item Discount
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column 'Order Item Discount Rate'
-		dataType: string
+		dataType: double
 		lineageTag: 2fa25265-c41c-4186-8f76-15b9ff192fbc
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: Order Item Discount Rate
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column 'Order Item Id'
-		dataType: string
+		dataType: int64
+		formatString: 0
 		lineageTag: 59e233c0-a322-4c78-8310-743150fcef8a
-		summarizeBy: none
+		summarizeBy: count
 		sourceColumn: Order Item Id
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column 'Order Item Product Price'
-		dataType: string
+		dataType: double
 		lineageTag: e27ced8c-c49c-4e98-b0d3-23fb95dbdc48
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: Order Item Product Price
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column 'Order Item Profit Ratio'
-		dataType: string
+		dataType: double
 		lineageTag: 933f9fda-1a99-4e9d-af8b-413c859c0e5e
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: Order Item Profit Ratio
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column 'Order Item Quantity'
-		dataType: string
+		dataType: int64
+		formatString: 0
 		lineageTag: aa65c409-a64b-4b4b-88ce-89eb31ccc2fd
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: Order Item Quantity
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -288,23 +376,31 @@ table Fact_Orders
 		summarizeBy: sum
 		sourceColumn: Sales
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column 'Order Item Total'
-		dataType: string
+		dataType: double
 		lineageTag: 6a69337e-abca-4580-83ce-8c33567ccee3
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: Order Item Total
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column 'Order Profit Per Order'
 		dataType: double
 		lineageTag: 63058ad2-62b3-4b04-ba85-a3723c639a09
 		summarizeBy: sum
 		sourceColumn: Order Profit Per Order
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -316,6 +412,8 @@ table Fact_Orders
 		summarizeBy: none
 		sourceColumn: Order Region
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Order State'
@@ -323,6 +421,8 @@ table Fact_Orders
 		lineageTag: 2d3e8008-8d56-4c34-86ed-0c4f9ffa641f
 		summarizeBy: none
 		sourceColumn: Order State
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -332,29 +432,40 @@ table Fact_Orders
 		summarizeBy: none
 		sourceColumn: Order Status
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Order Zipcode'
-		dataType: string
+		dataType: int64
+		formatString: 0
 		lineageTag: 39d1af81-700e-4a28-a153-5d7b2eb111d5
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: Order Zipcode
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column 'Product Card Id'
-		dataType: string
+		dataType: int64
+		formatString: 0
 		lineageTag: c6b69e1b-7068-4ef4-b62b-9366ee2cf766
 		summarizeBy: none
 		sourceColumn: Product Card Id
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Product Category Id'
-		dataType: string
+		dataType: int64
+		formatString: 0
 		lineageTag: 37fd3428-1f04-45a7-9612-54326efbcdc3
-		summarizeBy: none
+		summarizeBy: count
 		sourceColumn: Product Category Id
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -364,21 +475,30 @@ table Fact_Orders
 		summarizeBy: none
 		sourceColumn: Product Name
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Product Price'
-		dataType: string
+		dataType: double
 		lineageTag: 9b847f13-d026-49ed-bd37-78547c152d0f
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: Product Price
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column 'Product Status'
-		dataType: string
+		dataType: int64
+		formatString: 0
 		lineageTag: ca7c84bf-4fd3-4b8f-a054-40a665650b51
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: Product Status
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -394,6 +514,8 @@ table Fact_Orders
 			relationship: 7b2ab6e5-53d5-4bab-b3f9-d32bd5c6db62
 			defaultHierarchy: LocalDateTable_cd4ebbdf-0e31-4b04-a508-7bc0bc50fff1.'Date Hierarchy'
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Shipping Mode'
@@ -401,6 +523,8 @@ table Fact_Orders
 		lineageTag: e2b0b352-1804-48bf-9593-f5b8f1201517
 		summarizeBy: none
 		sourceColumn: Shipping Mode
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -416,6 +540,8 @@ table Fact_Orders
 			relationship: ce45bd6f-468b-4151-b72a-c51e2dfcd3bc
 			defaultHierarchy: LocalDateTable_edff64be-42e6-461c-ab54-837c8a9d7e26.'Date Hierarchy'
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -427,6 +553,8 @@ table Fact_Orders
 		summarizeBy: sum
 		sourceColumn: Delay Days
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'OTD Flag'
@@ -436,6 +564,8 @@ table Fact_Orders
 		summarizeBy: sum
 		sourceColumn: OTD Flag
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Is Canceled'
@@ -444,6 +574,52 @@ table Fact_Orders
 		lineageTag: 0bab632f-023e-4559-a9f8-28a614b6d949
 		summarizeBy: none
 		sourceColumn: Is Canceled
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delay Bucket' = ```
+			SWITCH(TRUE(), 
+			    Fact_Orders[Delay Days] < 0, "Early",
+			    Fact_Orders[Delay Days] = 0, "On time",
+			    Fact_Orders[Delay Days] = 1, "1 day late",
+			    Fact_Orders[Delay Days] = 2, "2 days late",
+			    "3+ days late" )     
+			```
+		lineageTag: 93152169-b8a7-4484-b841-8fecf5da717a
+		summarizeBy: none
+		sortByColumn: 'Delay Bucket Sort'
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delay Bucket Sort' =
+			
+			SWITCH ( TRUE (),
+			    Fact_Orders[Delay Days] < 0, 1,
+			    Fact_Orders[Delay Days] = 0, 2,
+			    Fact_Orders[Delay Days] = 1, 3,
+			    Fact_Orders[Delay Days] = 2, 4,
+			    5 )
+		formatString: 0
+		lineageTag: 8213b162-9c15-42bb-bd91-9aea972b374a
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Geo Key'
+		dataType: string
+		lineageTag: 0cc71caa-0fab-4401-b12e-db39fe1d9c12
+		summarizeBy: none
+		sourceColumn: Geo Key
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -471,9 +647,17 @@ table Fact_Orders
 				    OTD = Table.AddColumn(Delay, "OTD Flag", each if [Delay Days] <= 0 then 1 else 0, Int64.Type),
 				    Canceled = Table.AddColumn(OTD, "Is Canceled", each [Delivery Status] = "Shipping canceled", type logical),
 				  #"Choose columns" = Table.SelectColumns(Canceled, {"Type", "Days for shipping (real)", "Days for shipment (scheduled)", "Benefit per order", "Sales per customer", "Delivery Status", "Late_delivery_risk", "Category Id", "Category Name", "Customer City", "Customer Country", "Customer Fname", "Customer Id", "Customer Lname", "Customer Segment", "Customer State", "Customer Zipcode", "Department Id", "Department Name", "Latitude", "Longitude", "Market", "Order City", "Order Country", "Order Customer Id", "order date (DateOrders)", "Order Id", "Order Item Cardprod Id", "Order Item Discount", "Order Item Discount Rate", "Order Item Id", "Order Item Product Price", "Order Item Profit Ratio", "Order Item Quantity", "Sales", "Order Item Total", "Order Profit Per Order", "Order Region", "Order State", "Order Status", "Order Zipcode", "Product Card Id", "Product Category Id", "Product Name", "Product Price", "Product Status", "shipping date (DateOrders)", "Shipping Mode", "Order Date", "Delay Days", "OTD Flag", "Is Canceled"}),
-				  #"Changed column type" = Table.TransformColumnTypes(#"Choose columns", {{"Delivery Status", type text}, {"Late_delivery_risk", Int64.Type}}, "en-US")
+				  #"Changed column type" = Table.TransformColumnTypes(#"Choose columns", {{"Delivery Status", type text}, {"Late_delivery_risk", Int64.Type}}, "en-US"),
+				  #"Added custom" = Table.AddColumn(#"Changed column type", "Geo Key", each [Market] & "|" & [Order Region] & "|" & [Order Country] & "|" & [Order State] & "|" & [Order City]),
+				  #"Changed column type 1" = Table.TransformColumnTypes(#"Added custom", {{"Type", type text}, {"Benefit per order", type number}, {"Sales per customer", type number}, {"Category Id", Int64.Type}, {"Category Name", type text}, {"Customer City", type text}, {"Customer Country", type text}, {"Customer Fname", type text}, {"Customer Id", Int64.Type}, {"Customer Lname", type text}, {"Customer Segment", type text}, {"Customer State", type text}, {"Customer Zipcode", Int64.Type}, {"Department Id", Int64.Type}, {"Department Name", type text}, {"Latitude", type number}, {"Longitude", type number}, {"Market", type text}, {"Order City", type text}, {"Order Country", type text}, {"Order Customer Id", Int64.Type}, {"Order Id", Int64.Type}, {"Order Item Cardprod Id", Int64.Type}, {"Order Item Discount", type number}, {"Order Item Discount Rate", type number}, {"Order Item Id", Int64.Type}, {"Order Item Product Price", type number}, {"Order Item Profit Ratio", type number}, {"Order Item Quantity", Int64.Type}, {"Order Item Total", type number}, {"Order Region", type text}, {"Order State", type text}, {"Order Status", type text}, {"Order Zipcode", Int64.Type}, {"Product Card Id", Int64.Type}, {"Product Category Id", Int64.Type}, {"Product Name", type text}, {"Product Price", type number}, {"Product Status", Int64.Type}, {"Shipping Mode", type text}}, "en-US"),
+				  #"Removed duplicates" = Table.Distinct(#"Changed column type 1", {"Geo Key"}),
+				  #"Removed columns" = Table.RemoveColumns(#"Removed duplicates", {"Geo Key"}),
+				  #"Added custom 1" = Table.AddColumn(#"Removed columns", "Geo Key", each Text.Combine({[Market], [Order Region], [Order Country], [Order State], [Order City]}, "|")),
+				  #"Removed duplicates 1" = Table.Distinct(#"Added custom 1", {"Geo Key"})
 				in
-				    #"Changed column type"
+				    #"Removed duplicates 1"
+
+	changedProperty = IsHidden
 
 	annotation PBI_ResultType = Table
 
