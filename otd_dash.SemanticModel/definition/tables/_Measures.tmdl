@@ -54,7 +54,13 @@ table _Measures
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'OTD YoY (pp)' = ( [OTD %] - [OTD % PY] ) * 100
+	measure 'OTD YoY (pp)' =
+			
+			IF (
+			    ISBLANK ( [OTD % PY] ),
+			    BLANK (),
+			    ( [OTD %] - [OTD % PY] ) * 100
+			)
 		lineageTag: 6cfc8802-f9c9-4c72-acfe-717f1a734500
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}

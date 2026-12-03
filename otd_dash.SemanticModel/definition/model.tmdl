@@ -17,13 +17,13 @@ ref table Dim_Date
 ref table Fact_Orders
 ref table DateTableTemplate_20a71bd6-c9cb-4727-9b01-6dd4b0cf9410
 ref table LocalDateTable_cd4ebbdf-0e31-4b04-a508-7bc0bc50fff1
-ref table LocalDateTable_edff64be-42e6-461c-ab54-837c8a9d7e26
 ref table Dim_Customer
 ref table Dim_Product
 ref table Dim_Geography
 ref table Dim_ShippingMode
-ref table LocalDateTable_9d88fcd1-7f51-46d5-ab62-7c63a9fbaaf9
 ref table _Measures
+ref table LocalDateTable_914697b1-e79e-454a-bd74-a50d7ebbaf39
+ref table LocalDateTable_4b1b2d9e-824b-4cf6-a4f9-7e9ec8bf82c2
 
 ref cultureInfo en-AU
 

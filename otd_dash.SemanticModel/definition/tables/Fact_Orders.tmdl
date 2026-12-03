@@ -274,6 +274,11 @@ table Fact_Orders
 		summarizeBy: none
 		sourceColumn: order date (DateOrders)
 
+		variation Variation
+			isDefault
+			relationship: a920aa0f-c453-48ca-9db7-6b6d89c608ec
+			defaultHierarchy: LocalDateTable_914697b1-e79e-454a-bd74-a50d7ebbaf39.'Date Hierarchy'
+
 		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
@@ -535,11 +540,6 @@ table Fact_Orders
 		summarizeBy: none
 		sourceColumn: Order Date
 
-		variation Variation
-			isDefault
-			relationship: ce45bd6f-468b-4151-b72a-c51e2dfcd3bc
-			defaultHierarchy: LocalDateTable_edff64be-42e6-461c-ab54-837c8a9d7e26.'Date Hierarchy'
-
 		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
@@ -653,9 +653,10 @@ table Fact_Orders
 				  #"Removed duplicates" = Table.Distinct(#"Changed column type 1", {"Geo Key"}),
 				  #"Removed columns" = Table.RemoveColumns(#"Removed duplicates", {"Geo Key"}),
 				  #"Added custom 1" = Table.AddColumn(#"Removed columns", "Geo Key", each Text.Combine({[Market], [Order Region], [Order Country], [Order State], [Order City]}, "|")),
-				  #"Removed duplicates 1" = Table.Distinct(#"Added custom 1", {"Geo Key"})
+				  #"Removed duplicates 1" = Table.Distinct(#"Added custom 1", {"Geo Key"}),
+				  #"Changed column type 2" = Table.TransformColumnTypes(#"Removed duplicates 1", {{"Order Date", type date}})
 				in
-				    #"Removed duplicates 1"
+				    #"Changed column type 2"
 
 	changedProperty = IsHidden
 
