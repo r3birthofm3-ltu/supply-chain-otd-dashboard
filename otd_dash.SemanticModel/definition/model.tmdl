@@ -24,6 +24,7 @@ ref table Dim_ShippingMode
 ref table _Measures
 ref table LocalDateTable_914697b1-e79e-454a-bd74-a50d7ebbaf39
 ref table LocalDateTable_4b1b2d9e-824b-4cf6-a4f9-7e9ec8bf82c2
+ref table 'Grace Days'
 
 ref cultureInfo en-AU
 

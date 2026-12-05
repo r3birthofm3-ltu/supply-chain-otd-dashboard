@@ -98,6 +98,19 @@
             "width": 234
           },
           "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1240,
+            "y": 208
+          },
+          "nodeIndex": "Grace Days",
+          "nodeLineageTag": "041c64ac-98c8-446e-9fdc-3df088c5f31f",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",
