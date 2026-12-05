@@ -25,13 +25,17 @@ A Power BI dashboard analysing on-time delivery performance across markets, ship
 - **Shipping mode is the main driver**: Second Class delivers on time only 19% of the time, Same Day 48%, Standard Class 59% and First Class 0%
 - **Market has little effect**: all five markets sit within a few points of the overall rate
 - **Product category has little effect**: the ten largest categories range from roughly 35% to 52%
-- Faster-promised modes perform worst, which suggests the issue is unrealistic delivery promises as much as carrier performance [stats here]
-- [Analysis available once Page 4 built is finalised]
+- Faster-promised modes perform worst, which suggests the issue is unrealistic delivery promises as much as carrier performance
+- Standard Class should land near 80%, and Second Class near 40%. That makes Second Class the clear problem, and the worst offenders table will reflect it
 
 ### Dashboard pages
 - **Executive overview:** KPI cards, OTD trend with rolling 3-month average and target line, slicers for year, market and shipping mode
 - **Root cause:** OTD by shipping mode, market and category, a region × shipping mode heatmap and a decomposition tree
-- [Delay analysis, Customer impact and Drill-through pages: to be added as they are built]
+- **Delay analysis:** how late the late orders are, and whether the delivery promise itself is the problem
+  - KPI cards: late orders beyond an adjustable grace period (default 1 day), OTD % with grace, and average delay days for late orders
+  - Delay distribution: orders grouped as early, on time, 1 day late, 2 days late and 3+ days late
+  - Promise vs reality: average scheduled vs actual shipping days and OTD % by shipping mode
+  - Worst offenders: shipping mode × region combinations ranked by OTD % with grace (minimum 100 delivered orders), with revenue at risk beyond the grace period
 
 ### Tools and skills demonstrated
 - Power BI Desktop, Power Query (M), DAX, star-schema modelling
