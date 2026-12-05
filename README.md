@@ -1,0 +1,46 @@
+## Supply Chain On-Time Delivery (OTD) Dashboard
+
+A Power BI dashboard analysing on-time delivery performance across markets, shipping modes and product categories.
+
+### Business question
+- Which factors drive late deliveries, and where should an operations team focus to improve OTD?
+
+### Dataset
+- DataCo Smart Supply Chain dataset (Kaggle): ~180K order lines, [~65K] distinct orders, 2015 to early 2018
+- Orders flagged "Shipping canceled" are excluded from OTD calculations
+
+### OTD definition
+- An order is **on time** when actual shipping days ≤ scheduled shipping days
+- **OTD %** = on-time orders ÷ delivered (non-canceled) orders, counted at distinct-order level, not order-line level
+- Cross-checked against the dataset's own `Delivery Status` field: 0 mismatches across all non-canceled order lines.
+
+### Data model
+- Star schema: `Fact_Orders` with dimensions for Date, Customer, Product, Geography and Shipping Mode
+- Custom `Dim_Date` calendar table (DAX) marked as the date table
+- Measures kept in a dedicated `_Measures` table: OTD %, Late Orders, Avg Delay Days, Revenue at Risk, YoY change and a rolling 3-month trend
+- Sensitive columns (customer email, password, street) removed during cleaning
+
+### Key findings
+- Overall OTD is 43%, well below a typical service-level target of 75%
+- **Shipping mode is the main driver**: Second Class delivers on time only 19% of the time, Same Day 48%, Standard Class 59% and First Class 0%
+- **Market has little effect**: all five markets sit within a few points of the overall rate
+- **Product category has little effect**: the ten largest categories range from roughly 35% to 52%
+- Faster-promised modes perform worst, which suggests the issue is unrealistic delivery promises as much as carrier performance [stats here]
+- [Analysis available once Page 4 built is finalised]
+
+### Dashboard pages
+- **Executive overview:** KPI cards, OTD trend with rolling 3-month average and target line, slicers for year, market and shipping mode
+- **Root cause:** OTD by shipping mode, market and category, a region × shipping mode heatmap and a decomposition tree
+- [Delay analysis, Customer impact and Drill-through pages: to be added as they are built]
+
+### Tools and skills demonstrated
+- Power BI Desktop, Power Query (M), DAX, star-schema modelling
+- Git and GitHub: feature branch per page, pull requests, Power BI Project (`.pbip`) format for readable diffs
+
+### How to open the project
+- Download the CSV from Kaggle and place it in `data/raw/` (not included in the repo)
+- Open `otd_dash.pbip` in Power BI Desktop (enable the Power BI Project preview feature under Options if needed)
+- Update the data source path in Power Query if prompted
+
+### Data caveat
+- The dataset appears to be synthetic, so findings illustrate the analysis approach rather than a real company's performance
