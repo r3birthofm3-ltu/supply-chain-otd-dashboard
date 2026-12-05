@@ -1,0 +1,157 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "81c6eb608ad5cc62eb3d",
+  "position": {
+    "x": 149.76599063962558,
+    "y": 103.33853354134165,
+    "z": 7,
+    "height": 149.76599063962558,
+    "width": 635.00780031201248,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Late Orders (beyond grace)"
+                }
+              },
+              "queryRef": "_Measures.Late Orders (beyond grace)",
+              "nativeQueryRef": "Orders",
+              "displayName": "Orders"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "OTD % (with grace)"
+                }
+              },
+              "queryRef": "_Measures.OTD % (with grace)",
+              "nativeQueryRef": "OTD Percentage",
+              "displayName": "OTD Percentage"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Delay Days (Late)"
+                }
+              },
+              "queryRef": "_Measures.Avg Delay Days (Late)",
+              "nativeQueryRef": "Avg Delay Days",
+              "displayName": "Avg Delay Days"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Late Orders (with +1 day grace)'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "20bff40d478eb2bf74cb",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Late Orders (beyond grace)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "efffd70048a3af57b24c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "OTD % (with grace)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "eaba7e97aa63e9bfebd2",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Avg Delay Days (Late)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

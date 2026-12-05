@@ -13,7 +13,7 @@ table _Measures
 
 	measure 'On-Time Orders' =
 			
-			CALCULATE ( [Orders], Fact_Orders[Is Canceled] = FALSE (), Fact_Orders[OTD Flag] = 1 )
+			CALCULATE ( [Orders], Fact_Orders[Is Canceled] = FALSE (), Fact_Orders[OTD Flag] = 1 ) + 0
 		formatString: 0
 		lineageTag: 019333c4-e8c2-453e-ab04-beb63b071c5b
 
@@ -91,6 +91,63 @@ table _Measures
 			    CALCULATE ( SUM ( Fact_Orders[Sales] ), Fact_Orders[Is Canceled] = FALSE () )
 			)
 		lineageTag: 7fa45265-4194-4d33-989c-604184f7b345
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'OTD % Overall' = CALCULATE([OTD %], ALLSELECTED())
+		lineageTag: 9fbbe3dd-73a4-4692-91e6-7c32781928ef
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'OTD & (min 30 orders)' = IF([Delivered Orders] >= 30, [OTD %])
+		lineageTag: 571aadd6-d710-4d93-b54e-70af489fa788
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Scheduled Days' =
+			
+			CALCULATE ( AVERAGE ( Fact_Orders[Days for shipment (scheduled)] ), Fact_Orders[Is Canceled] = FALSE () )
+		lineageTag: d3426447-3d8b-415b-8b5d-c3e55d6008a7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Actual Days' =
+			
+			CALCULATE ( AVERAGE ( Fact_Orders[Days for shipping (real)] ), Fact_Orders[Is Canceled] = FALSE () )
+		lineageTag: d9ed3e75-fe73-4808-ae51-6476460f8d08
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Severe Late %' =
+			
+			DIVIDE (
+			    CALCULATE ( [Orders], Fact_Orders[Is Canceled] = FALSE (), Fact_Orders[Delay Days] >= 2 ),
+			    [Delivered Orders])
+		lineageTag: 7f510b99-676d-4170-9eb6-4d80cdd1718e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Late Orders (beyond grace)' =
+			
+			VAR g = [Grace Days Value]
+			RETURN
+			CALCULATE ( [Orders], Fact_Orders[Is Canceled] = FALSE (), Fact_Orders[Delay Days] > g )
+		formatString: 0
+		lineageTag: 6ee484ef-eff5-4246-a775-dd04bd392a49
+
+	measure 'OTD % (with grace)' =
+			
+			DIVIDE ( [Delivered Orders] - [Late Orders (beyond grace)], [Delivered Orders] )
+		lineageTag: f6f06ccf-ee82-4588-b835-d0df0af872ab
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue at Risk (beyond grace)' =
+			
+			VAR g = [Grace Days Value]
+			RETURN
+			CALCULATE ( SUM ( Fact_Orders[Sales] ), Fact_Orders[Is Canceled] = FALSE (), Fact_Orders[Delay Days] > g )
+		lineageTag: 8b6bcc00-e42f-46c2-ade3-9ed9156f9d52
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 

@@ -1,0 +1,26 @@
+table 'Grace Days'
+	lineageTag: 041c64ac-98c8-446e-9fdc-3df088c5f31f
+
+	measure 'Grace Days Value' = SELECTEDVALUE('Grace Days'[Grace Days], 1)
+		formatString: 0
+		lineageTag: 633b41fc-c666-407f-8f6f-68746b841b99
+
+	column 'Grace Days'
+		formatString: 0
+		lineageTag: 1692efb1-2cf5-4893-aae9-623237707fec
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Grace Days' = calculated
+		mode: import
+		source = GENERATESERIES(0, 3, 1)
+
+	annotation PBI_Id = 0fcdd33a69164666a5f50c968623f274
+
