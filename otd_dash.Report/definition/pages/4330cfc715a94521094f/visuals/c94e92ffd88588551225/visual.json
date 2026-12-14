@@ -4,10 +4,10 @@
   "position": {
     "x": 34.236804564907274,
     "y": 53.40941512125535,
-    "z": 4001,
+    "z": 1000,
     "height": 343.73751783166904,
     "width": 599.8288159771754,
-    "tabOrder": 4001
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "barChart",
@@ -152,7 +152,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "38fba1329f8f46660b1d",
+        "name": "561f1f698975294dab6c",
         "field": {
           "Column": {
             "Expression": {
@@ -166,7 +166,7 @@
         "type": "Categorical"
       },
       {
-        "name": "fe7dba1a9f3aacc0bc9d",
+        "name": "2c11bdea19c2038512ae",
         "field": {
           "Measure": {
             "Expression": {

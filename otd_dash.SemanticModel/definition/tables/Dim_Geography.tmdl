@@ -12,6 +12,7 @@ table Dim_Geography
 	column 'Order Country'
 		dataType: string
 		lineageTag: 82136fcb-a373-49b1-8834-ee00d3a16e73
+		dataCategory: Country
 		summarizeBy: none
 		sourceColumn: Order Country
 

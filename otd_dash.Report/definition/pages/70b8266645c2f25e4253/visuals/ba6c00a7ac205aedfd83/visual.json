@@ -4,10 +4,10 @@
   "position": {
     "x": 149.76599063962558,
     "y": 635.00780031201248,
-    "z": 2,
+    "z": 1000,
     "height": 323.49453978159124,
     "width": 635.00780031201248,
-    "tabOrder": 2
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -68,37 +68,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "321e07c8ab8abe04fdf9",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Fact_Orders"
-              }
-            },
-            "Property": "Delay Bucket"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "c980e4bc7df5189c090a",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Delivered Orders"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

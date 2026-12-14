@@ -4,10 +4,10 @@
   "position": {
     "x": 801.14122681883021,
     "y": 764.16547788873038,
-    "z": 4000,
+    "z": 0,
     "height": 83.537803138373746,
     "width": 424.5363766048502,
-    "tabOrder": 4000
+    "tabOrder": 0
   },
   "visual": {
     "visualType": "advancedSlicerVisual",
@@ -221,23 +221,5 @@
       "filterChanges": true
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "4b40f67d2a64fd8a53ae",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Date"
-              }
-            },
-            "Property": "Year"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }
