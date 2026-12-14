@@ -49,3 +49,21 @@ A Power BI dashboard analysing on-time delivery performance across markets, ship
 
 ### Data caveat
 - The dataset appears to be synthetic, so findings illustrate the analysis approach rather than a real company's performance
+
+## Dashboard walkthrough
+
+### 1. Executive overview
+![Executive overview](docs/screenshots/Page-1-exec.png)
+Overall OTD is 43%. KPI cards, a monthly trend with a rolling 3-month line and a target line, and slicers for year, market and shipping mode.
+
+### 2. Root cause
+![Root cause](docs/screenshots/Page-2-root-cause.png)
+Shipping mode is the main driver of lateness. Market and category barely move OTD.
+
+### 3. Delay analysis
+![Delay analysis](docs/screenshots/Page-3-delay-analysis.png)
+Standard and Second Class take about the same time (about 4 days), but Second Class is promised 2 days, so its OTD is 19% vs 59%.
+
+### 4. Customer and revenue impact
+![Customer impact](docs/screenshots/Page-4-customer-impact.png)
+Share of revenue on late orders, by segment, market, shipping mode and country.
