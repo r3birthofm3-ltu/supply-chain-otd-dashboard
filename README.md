@@ -35,7 +35,8 @@ A Power BI dashboard analysing on-time delivery performance across markets, ship
   - KPI cards: late orders beyond an adjustable grace period (default 1 day), OTD % with grace, and average delay days for late orders
   - Delay distribution: orders grouped as early, on time, 1 day late, 2 days late and 3+ days late
   - Promise vs reality: average scheduled vs actual shipping days and OTD % by shipping mode
-  - Worst offenders: shipping mode × region combinations ranked by OTD % with grace (minimum 100 delivered orders), with revenue at risk beyond the grace period
+  - Worst offenders: shipping mode × region combinations ranked by OTD % with grace (minimum 100 delivered orders), with revenue at risk beyond the grace period.
+- **Customer and revenue impact:** revenue at risk from late deliveries (strict definition) by customer segment, market, shipping mode and country, with a monthly trend
 
 ### Tools and skills demonstrated
 - Power BI Desktop, Power Query (M), DAX, star-schema modelling
