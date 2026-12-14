@@ -49,24 +49,6 @@
               "nativeQueryRef": "Revenue at Risk"
             }
           ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "OTD %"
-                }
-              },
-              "queryRef": "_Measures.OTD %",
-              "nativeQueryRef": "OTD %"
-            }
-          ]
         }
       }
     },
@@ -219,20 +201,6 @@
               }
             },
             "Property": "Revenue at Risk"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "60103ab1bb9915a026b4",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "OTD %"
           }
         },
         "type": "Advanced"
