@@ -4,10 +4,10 @@
   "position": {
     "x": 1374.9500713266762,
     "y": 53.40941512125535,
-    "z": 4005,
+    "z": 5000,
     "height": 475.20684736091295,
     "width": 545.04992867332385,
-    "tabOrder": 4005
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "decompositionTreeVisual",
@@ -353,79 +353,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "eb2d6ab5c6589b0f3e22",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "OTD %"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "31a65147d3c5d3aa96b3",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Geography"
-              }
-            },
-            "Property": "Market"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "7050980798429ee1c785",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Customer"
-              }
-            },
-            "Property": "Customer Segment"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "62cdc6e14142e667343b",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Product"
-              }
-            },
-            "Property": "Category Name"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "d46e1fe980bf7f440ea3",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Product"
-              }
-            },
-            "Property": "Department Name"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

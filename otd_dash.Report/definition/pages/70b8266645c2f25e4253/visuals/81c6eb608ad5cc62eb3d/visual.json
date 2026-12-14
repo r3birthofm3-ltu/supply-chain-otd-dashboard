@@ -4,10 +4,10 @@
   "position": {
     "x": 149.76599063962558,
     "y": 103.33853354134165,
-    "z": 7,
+    "z": 5000,
     "height": 149.76599063962558,
     "width": 635.00780031201248,
-    "tabOrder": 7
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -107,51 +107,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "20bff40d478eb2bf74cb",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Late Orders (beyond grace)"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "efffd70048a3af57b24c",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "OTD % (with grace)"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "eaba7e97aa63e9bfebd2",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Avg Delay Days (Late)"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

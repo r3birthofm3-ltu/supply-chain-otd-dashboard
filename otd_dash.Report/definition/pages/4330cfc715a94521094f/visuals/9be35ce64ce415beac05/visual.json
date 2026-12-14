@@ -4,10 +4,10 @@
   "position": {
     "x": 34.236804564907274,
     "y": 421.79743223965761,
-    "z": 4003,
+    "z": 3000,
     "height": 435.49215406562053,
     "width": 599.8288159771754,
-    "tabOrder": 4003
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -244,20 +244,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "16ae11f3784836b0f6b2",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "OTD %"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

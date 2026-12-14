@@ -4,10 +4,10 @@
   "position": {
     "x": 686.10556348074181,
     "y": 421.79743223965761,
-    "z": 4004,
+    "z": 4000,
     "height": 305.39229671897289,
     "width": 635.43509272467907,
-    "tabOrder": 4004
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -290,51 +290,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "b659a859dfd70a750666",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Geography"
-              }
-            },
-            "Property": "Order Region"
-          }
-        },
-        "type": "TopN"
-      },
-      {
-        "name": "c48ad56a97efa808885c",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_ShippingMode"
-              }
-            },
-            "Property": "Shipping Mode"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "04ed215da576a9d4af61",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "OTD %"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }
